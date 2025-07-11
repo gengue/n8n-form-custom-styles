@@ -1,102 +1,129 @@
-import Image from "next/image";
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import MockN8nForm from '../../components/mock-n8n-form';
+import ColorCustomizer from '../../components/color-customizer';
+import ExportCSS from '../../components/export-css';
+
+const defaultColors: Record<string, string> = {
+  '--color-background': '#f5f5f5',
+  '--color-test-notice-text': '#b45309',
+  '--color-test-notice-bg': '#fef3c7',
+  '--color-test-notice-border': '#f59e0b',
+  '--color-card-bg': '#ffffff',
+  '--color-card-border': '#d1d5db',
+  '--color-card-shadow': 'rgba(0, 0, 0, 0.1)',
+  '--color-link': '#4a4a4a',
+  '--color-header': '#1a1a1a',
+  '--color-label': '#1a1a1a',
+  '--color-input-border': '#d1d5db',
+  '--color-input-text': '#1a1a1a',
+  '--color-focus-border': 'rgb(90, 76, 194)',
+  '--color-submit-btn-bg': '#ff6d5a',
+  '--color-submit-btn-text': '#ffffff',
+  '--color-error': '#ea1f30',
+  '--color-required': '#ff6d5a',
+  '--color-clear-button-bg': '#6b7280',
+  '--color-html-text': '#1a1a1a',
+  '--color-html-link': '#ff6d5a',
+  '--color-header-subtext': '#4a4a4a',
+};
+
+const defaultVariables: Record<string, string> = {
+  ...defaultColors,
+  // Typography
+  '--font-family': "'Open Sans', sans-serif",
+  '--font-weight-normal': '400',
+  '--font-weight-bold': '600',
+  '--font-size-body': '12px',
+  '--font-size-label': '14px',
+  '--font-size-test-notice': '12px',
+  '--font-size-input': '14px',
+  '--font-size-header': '20px',
+  '--font-size-paragraph': '14px',
+  '--font-size-link': '12px',
+  '--font-size-error': '12px',
+  '--font-size-subheader': '14px',
+  // Border Radii
+  '--border-radius-card': '8px',
+  '--border-radius-input': '6px',
+  '--border-radius-clear-btn': '50%',
+  '--card-border-radius': '8px',
+  // Spacing
+  '--padding-container-top': '24px',
+  '--padding-card': '24px',
+  '--padding-test-notice-vertical': '12px',
+  '--padding-test-notice-horizontal': '24px',
+  '--margin-bottom-card': '16px',
+  '--padding-form-input': '12px',
+  '--card-padding': '24px',
+  '--card-margin-bottom': '16px',
+  // Dimensions
+  '--container-width': '448px',
+  '--submit-btn-height': '48px',
+  '--checkbox-size': '18px',
+  // Others
+  '--box-shadow-card': '0px 4px 16px 0px var(--color-card-shadow)',
+  '--opacity-placeholder': '0.5',
+};
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [colors, setColors] = useState<Record<string, string>>(defaultColors);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
+  // Load saved colors from localStorage on mount
+  useEffect(() => {
+    const savedColors = localStorage.getItem('n8n-form-colors');
+    if (savedColors) {
+      try {
+        const parsedColors = JSON.parse(savedColors);
+        setColors({ ...defaultColors, ...parsedColors });
+      } catch (error) {
+        console.error('Error loading saved colors:', error);
+      }
+    }
+  }, []);
+
+  // Save colors to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem('n8n-form-colors', JSON.stringify(colors));
+  }, [colors]);
+
+  const handleColorChange = (variable: string, value: string) => {
+    setColors(prev => ({
+      ...prev,
+      [variable]: value,
+    }));
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 flex flex-col">
+      <div className="flex-1 flex flex-col lg:flex-row">
+        {/* Left Panel - Customizer */}
+        <div className="w-full lg:w-1/3 bg-white shadow-lg overflow-y-auto p-4 lg:p-6">
+          <h1 className="text-xl lg:text-2xl font-bold mb-4 lg:mb-6">n8n Form Style Customizer</h1>
+          <ColorCustomizer colors={colors} onColorChange={handleColorChange} />
+          <ExportCSS colors={colors} />
+        </div>
+
+        {/* Right Panel - Preview */}
+        <div className="flex-1 bg-gray-100 overflow-y-auto min-h-[500px] lg:min-h-0">
+          <MockN8nForm cssVariables={{...defaultVariables, ...colors}} />
+        </div>
+      </div>
+      
+      {/* Footer */}
+      <footer className="bg-white border-t border-gray-200 py-4">
+        <div className="text-center">
+          <span className="text-sm text-gray-600">Made by </span>
+          <a 
+            href="https://genesisguerrero.com/" 
+            target="_blank" 
             rel="noopener noreferrer"
+            className="text-sm text-blue-600 hover:text-blue-800 transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+            Genesis
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
       </footer>
     </div>
   );

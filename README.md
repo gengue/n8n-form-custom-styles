@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# n8n Form Style Customizer
+
+A visual tool for customizing n8n form colors with live preview.
+
+## Features
+
+- **Live Preview**: See your color changes instantly on a mock n8n form
+- **Organized Controls**: Colors grouped by category (General, Typography, Form Elements, etc.)
+- **Export Functionality**: Copy the generated CSS with instructions for applying to n8n
+- **Responsive Design**: Works on desktop and mobile devices
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Customize Colors**: Use the color pickers in the left panel to adjust form colors
+2. **Preview Changes**: See updates instantly in the mock form on the right
+3. **Export CSS**: Click "Copy CSS" to get the custom styles
+4. **Apply to n8n**: Paste the CSS into your n8n Form node's "Custom CSS" field
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── components/
+│   ├── color-customizer.tsx   # Color control panel
+│   ├── export-css.tsx         # CSS export functionality
+│   └── mock-n8n-form.tsx      # Preview form
+├── src/app/
+│   ├── page.tsx              # Main application
+│   └── globals.css           # Global styles
+└── styles/
+    └── mock-form.css         # n8n form styles
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Built With
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js](https://nextjs.org/) - React framework
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS
+- [TypeScript](https://www.typescriptlang.org/) - Type safety
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
