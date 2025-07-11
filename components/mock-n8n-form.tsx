@@ -95,7 +95,7 @@ export default function MockN8nForm({ cssVariables }: MockN8nFormProps) {
           {/* Header */}
           <div className="n8n-form-header">
             <h1>Contact us</h1>
-            <p className="n8n-form-subheader">We'll get back to you soon!</p>
+            <p className="n8n-form-subheader">We&apos;ll get back to you soon!</p>
           </div>
 
           {/* Form Fields */}

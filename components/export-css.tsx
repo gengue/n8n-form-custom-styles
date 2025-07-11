@@ -81,7 +81,7 @@ ${Object.entries(colors).map(([key, value]) => `    ${key}: ${value};`).join('\n
         <ol className="list-decimal list-inside space-y-1">
           <li>Copy the CSS below</li>
           <li>In your n8n workflow, go to the Form node settings</li>
-          <li>Find the "Custom CSS" field</li>
+          <li>Find the &quot;Custom CSS&quot; field</li>
           <li>Paste the copied CSS and save</li>
         </ol>
       </div>
